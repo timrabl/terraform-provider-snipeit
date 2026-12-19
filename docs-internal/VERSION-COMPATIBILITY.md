@@ -12,7 +12,23 @@ passed end to end (create → read → update → import → destroy where
 applicable); `❌` = it failed. Failures are explained below with the real
 error, because that is what tells you where the API drifted.
 
-Last run: 2026-08-23.
+Last full matrix below: 2026-08-23.
+
+## Re-run 2026-12-19 (41 acceptance tests)
+
+Full suite, same method, with the 8.8 component checkout fix applied:
+
+| Version | Result |
+|---|---|
+| 7.1.16 | all pass (below the supported floor, monitored only) |
+| 8.0.4 | all pass (floor and build target) |
+| 8.7.2 | all pass |
+| 8.8.6 | all pass (current latest) |
+
+8.8 brought back a top-level `id` on `/components/{id}/assets` rows, but as
+the pivot row id rather than the asset id. Before the fix,
+`snipeit_component_checkout` create could not find its pivot row on 8.8.6.
+The asset id is now read from the nested `name.id` whenever it is present.
 
 ## Matrix
 
@@ -150,6 +166,11 @@ above predate the v0.3.0 gating work and the 8.7 fixes; several of their `❌`
 cells are likely stale.
 
 ## How many versions are cleanly supported
+
+Since 2026-12-19 the supported floor is **8.0.0** (`MinSupported`), and the
+gating matrix is 8.0.4, 8.7.2 and 8.8.6. 7.1.16 runs for visibility only;
+6.x left the matrix. The rest of this section is the 2026-08-23 picture.
+
 
 - **Fully supported (35/35): 8.0.x** (the build target), **8.7.x** (current
   latest), and **7.1.x**.
