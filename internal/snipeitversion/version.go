@@ -37,7 +37,7 @@ var (
 // been verified against.
 var (
 	MinSupported = V8_0_0
-	MaxTested    = version.Must(version.NewVersion("8.7.2"))
+	MaxTested    = version.Must(version.NewVersion("8.8.6"))
 )
 
 // ServerVersion is a detected Snipe-IT server version. The zero value is
