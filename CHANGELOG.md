@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.4.0](https://github.com/timrabl/terraform-provider-snipeit/compare/v0.3.5...v0.4.0) (2026-12-19)
+
+
+### ⚠ BREAKING CHANGES
+
+* **provider:** Snipe-IT 6.x and 7.x are no longer supported or tested. Releases are gated on 8.0.4, 8.7.2 and 8.8.6 only.
+
+### Features
+
+* **provider:** raise the supported Snipe-IT floor to 8.0 ([#82](https://github.com/timrabl/terraform-provider-snipeit/issues/82)) ([fd7373d](https://github.com/timrabl/terraform-provider-snipeit/commit/fd7373d715a0518390be2fc041267040fa2bc888))
+
 ## [0.3.5](https://github.com/timrabl/terraform-provider-snipeit/compare/v0.3.4...v0.3.5) (2026-12-19)
 
 
