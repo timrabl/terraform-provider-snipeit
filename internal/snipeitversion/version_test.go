@@ -43,8 +43,8 @@ func TestAtLeastAndSupport(t *testing.T) {
 	if v80.AtLeast(V8_4_0) {
 		t.Error("8.0.4 should be below 8.4.0")
 	}
-	if !v80.AtLeast(V6_4_0) {
-		t.Error("8.0.4 should be at least 6.4.0")
+	if !v80.AtLeast(V8_0_0) {
+		t.Error("8.0.4 should be at least 8.0.0")
 	}
 	if !v80.IsSupported() {
 		t.Error("8.0.4 should be supported")
@@ -57,7 +57,12 @@ func TestAtLeastAndSupport(t *testing.T) {
 
 	v60, _ := Parse("6.0.14")
 	if v60.IsSupported() {
-		t.Error("6.0.14 is below MinSupported (6.4.0)")
+		t.Error("6.0.14 is below MinSupported (8.0.0)")
+	}
+
+	v71, _ := Parse("7.1.17")
+	if v71.IsSupported() {
+		t.Error("7.1.17 is below MinSupported (8.0.0)")
 	}
 	if !v60.Below(V8_4_0) {
 		t.Error("6.0.14 should be below 8.4.0")
