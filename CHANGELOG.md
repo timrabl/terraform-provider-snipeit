@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.5](https://github.com/timrabl/terraform-provider-snipeit/compare/v0.3.4...v0.3.5) (2026-12-19)
+
+
+### Bug Fixes
+
+* **components:** find the checkout pivot row on Snipe-IT 8.8 ([#80](https://github.com/timrabl/terraform-provider-snipeit/issues/80)) ([2e04709](https://github.com/timrabl/terraform-provider-snipeit/commit/2e0470988b01ff3b031e8dd7485f27efdd090869))
+
 ## [0.3.4](https://github.com/timrabl/terraform-provider-snipeit/compare/v0.3.3...v0.3.4) (2026-11-13)
 
 
