@@ -110,7 +110,7 @@ type ComponentAssetRow struct {
 	// AssignedPivotId Pivot row id — the checkin target.
 	AssignedPivotId int64 `json:"assigned_pivot_id"`
 
-	// Id Id of the asset holding the units (Snipe-IT <= 8.4). 8.7 dropped this top-level field and moved the asset id into name.id.
+	// Id Id of the asset holding the units (Snipe-IT <= 8.4). 8.7 dropped this top-level field and moved the asset id into name.id; 8.8 brought it back as the pivot row id, so name.id wins when present.
 	Id *int64 `json:"id,omitempty"`
 
 	// Name Reference the API serializes either as a bare name string (Snipe-IT <= 8.4) or as a nested {"id": ..., "name": ...} object (8.7+).
