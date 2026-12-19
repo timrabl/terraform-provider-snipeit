@@ -210,10 +210,20 @@ const componentAssetRows87Fixture = `{
 	]
 }`
 
+// componentAssetRows88Fixture is the 8.8 shape (measured on 8.8.6): the
+// top-level "id" is back, but it is the pivot row id, not the asset id.
+const componentAssetRows88Fixture = `{
+	"total": 1,
+	"rows": [
+		{"id": 31, "assigned_pivot_id": 31, "qty": 2, "assigned_qty": 2, "name": {"id": 44, "type": "asset", "name": " #some-asset - some-model"}}
+	]
+}`
+
 func TestComponentAssetRowsDecode(t *testing.T) {
 	for name, fixture := range map[string]string{
-		"pre-8.7 top-level id": componentAssetRowsFixture,
-		"8.7 nested name.id":   componentAssetRows87Fixture,
+		"pre-8.7 top-level id":        componentAssetRowsFixture,
+		"8.7 nested name.id":          componentAssetRows87Fixture,
+		"8.8 top-level id is a pivot": componentAssetRows88Fixture,
 	} {
 		t.Run(name, func(t *testing.T) {
 			var list inventoryapi.ComponentAssetList

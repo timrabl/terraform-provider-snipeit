@@ -183,15 +183,19 @@ func (s *Service) SearchComponents(ctx context.Context, search string) (*Compone
 	return &out, nil
 }
 
-// AssetID returns the id of the asset holding the units, tolerating the 8.7
-// response-shape change: Snipe-IT <= 8.4 carries it in a top-level "id"
-// field, while 8.7 dropped that field and moved the id into the nested "name"
-// object. Returns 0 when neither form carries an id.
+// AssetID returns the id of the asset holding the units. Snipe-IT <= 8.4
+// carries it in a top-level "id" next to a bare-string "name"; 8.7+ moves it
+// into the nested "name" object, and 8.8 brings back a top-level "id" that
+// holds the pivot row id instead. The nested id therefore wins whenever it is
+// present. Returns 0 when neither form carries an id.
 func (r ComponentAssetRow) AssetID() int64 {
-	if r.Id != nil && *r.Id != 0 {
+	if id := r.Name.IDOrZero(); id != 0 {
+		return id
+	}
+	if r.Id != nil {
 		return *r.Id
 	}
-	return r.Name.IDOrZero()
+	return 0
 }
 
 // ListComponentAssets lists the assets holding units of a component; rows

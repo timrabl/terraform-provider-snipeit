@@ -436,7 +436,8 @@ components:
           format: int64
           description: >-
             Id of the asset holding the units (Snipe-IT <= 8.4). 8.7 dropped
-            this top-level field and moved the asset id into name.id.
+            this top-level field and moved the asset id into name.id; 8.8
+            brought it back as the pivot row id, so name.id wins when present.
         name: { $ref: "#/components/schemas/FlexRef" }
         qty: { $ref: "#/components/schemas/FlexInt" }
     ComponentAssetList:
