@@ -6,7 +6,7 @@ releases.
 
 ## Setup
 
-Requirements: Go >= 1.26, Terraform >= 1.5, [mise](https://mise.jdx.dev/),
+Requirements: Go >= 1.27, Terraform >= 1.5, [mise](https://mise.jdx.dev/),
 Docker.
 
 ```sh
