@@ -124,7 +124,7 @@ noted otherwise.
 
 ## Development
 
-Requirements: Go >= 1.26, Terraform >= 1.5, [mise](https://mise.jdx.dev/),
+Requirements: Go >= 1.27, Terraform >= 1.5, [mise](https://mise.jdx.dev/),
 Docker (any context, local or remote).
 
 | Task | What it does |
