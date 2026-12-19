@@ -22,8 +22,9 @@ import (
 // Named version cutoffs. Add a constant here (not an inline string literal
 // elsewhere) whenever a new behavior boundary is gated.
 var (
-	// V6_4_0 is the oldest version the provider aims to support cleanly.
-	V6_4_0 = version.Must(version.NewVersion("6.4.0"))
+	// V8_0_0 is the oldest version the provider supports: the first release
+	// of the only Snipe-IT line upstream still maintains.
+	V8_0_0 = version.Must(version.NewVersion("8.0.0"))
 	// V8_4_0 is where several response/request shapes changed (group
 	// permission values became numeric, maintenances gained required fields).
 	V8_4_0 = version.Must(version.NewVersion("8.4.0"))
@@ -35,8 +36,8 @@ var (
 // that behavior is untested; MaxTested is the newest version the provider has
 // been verified against.
 var (
-	MinSupported = V6_4_0
-	MaxTested    = version.Must(version.NewVersion("8.7.2"))
+	MinSupported = V8_0_0
+	MaxTested    = version.Must(version.NewVersion("8.8.6"))
 )
 
 // ServerVersion is a detected Snipe-IT server version. The zero value is

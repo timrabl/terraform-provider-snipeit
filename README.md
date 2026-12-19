@@ -53,9 +53,9 @@ reference. Task-oriented guides:
 - [Using the provider with Terragrunt](docs/guides/terragrunt.md)
 - [Using the provider from Pulumi](docs/guides/pulumi-bridge.md)
 
-Supported Snipe-IT versions: the provider cleanly covers **7.1 through 8.7**
-(the current latest), and works back to **6.4** with one documented
-accessory-checkout gap; older releases are best-effort. The bounds live in
+Supported Snipe-IT versions: **8.0 through 8.8** (the current latest). Older
+releases are best-effort: the provider warns when it connects to one, and 7.1
+still passes the acceptance suite but no longer gates a release. The bounds live in
 `internal/snipeitversion`, and the per-resource matrix is in
 [`docs-internal/VERSION-COMPATIBILITY.md`](docs-internal/VERSION-COMPATIBILITY.md).
 
