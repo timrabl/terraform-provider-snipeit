@@ -86,7 +86,7 @@ jobs:
           terraform_wrapper: false
       # mise.toml sources env.local, which only exists locally.
       - run: touch env.local
-      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
       - name: Regenerate API models and docs
         run: |
           mise run api:generate
